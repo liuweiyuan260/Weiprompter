@@ -1,6 +1,6 @@
-# 第三方依赖许可
+﻿# 第三方依赖许可
 
-CueFlow 以 Apache License 2.0 发布。主要运行时依赖：
+Weiprompter 以 Apache License 2.0 发布。主要运行时依赖：
 
 | 依赖 | 许可 |
 | --- | --- |
@@ -20,3 +20,4 @@ CueFlow 以 Apache License 2.0 发布。主要运行时依赖：
 构建工具（Gradle、Android Gradle Plugin、Kotlin Compiler）不在运行时 APK 中分发。
 
 完整许可证文本可通过各依赖的 Maven POM / 源码仓库获取。发布衍生版本时请保留相应版权与许可声明。
+

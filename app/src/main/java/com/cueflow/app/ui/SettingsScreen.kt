@@ -1,4 +1,4 @@
-package com.cueflow.app.ui
+﻿package com.cueflow.app.ui
 
 import android.net.Uri
 import android.os.Build
@@ -136,7 +136,7 @@ fun SettingsScreen(
 
     val backupName = remember {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date())
-        "cueflow-backup-$stamp.json"
+        "weiprompter-backup-$stamp.json"
     }
 
     Scaffold(
@@ -366,7 +366,7 @@ fun SettingsScreen(
 
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "CueFlow · ${stringResource(R.string.app_tagline)}",
+                text = "Weiprompter · ${stringResource(R.string.app_tagline)}",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                 modifier = Modifier.fillMaxWidth(),
@@ -555,3 +555,4 @@ private fun ActionRow(
         }
     }
 }
+

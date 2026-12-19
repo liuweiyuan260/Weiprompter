@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CueFlow Teleprompter</string>
+    <string name="app_name">Weiprompter</string>
     <string name="app_tagline">Calm, private, local teleprompter</string>
 
     <string name="home_search_hint">Search scripts</string>
     <string name="home_search_clear">Clear search</string>
     <string name="home_empty_title">Your first cue is waiting</string>
-    <string name="home_empty_body">Write a script once. CueFlow keeps it on this device and scrolls it at your pace.</string>
+    <string name="home_empty_body">Write a script once. Weiprompter keeps it on this device and scrolls it at your pace.</string>
     <string name="home_no_results_title">No matching scripts</string>
     <string name="home_no_results_body">Try a different word, or clear the search.</string>
     <string name="home_new_script">New script</string>
@@ -104,7 +104,7 @@
     <string name="camera_share">Share</string>
     <string name="camera_done">Done</string>
     <string name="camera_permission_title">Camera and microphone</string>
-    <string name="camera_permission_body">CueFlow records video locally while you read. Nothing is uploaded. Allow camera and microphone access to record.</string>
+    <string name="camera_permission_body">Weiprompter records video locally while you read. Nothing is uploaded. Allow camera and microphone access to record.</string>
     <string name="camera_permission_settings">Open settings</string>
     <string name="camera_permission_cancel">Not now</string>
     <string name="camera_failed">Recording failed. Please try again.</string>
@@ -134,7 +134,7 @@
     <string name="settings_backup">Back up all scripts</string>
     <string name="settings_backup_desc">Save a portable JSON file wherever you choose</string>
     <string name="settings_restore">Restore from backup</string>
-    <string name="settings_restore_desc">Merge scripts from a CueFlow backup file</string>
+    <string name="settings_restore_desc">Merge scripts from a Weiprompter backup file</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_privacy">Private by design</string>
@@ -155,7 +155,7 @@
         <item quantity="other">Imported %d scripts</item>
     </plurals>
     <string name="restore_none">No new scripts found</string>
-    <string name="restore_failed">That file is not a valid CueFlow backup</string>
+    <string name="restore_failed">That file is not a valid Weiprompter backup</string>
     <string name="export_success">Text file saved</string>
     <string name="export_failed">Could not export this script</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
@@ -176,7 +176,8 @@
 
     <string name="loading">Loading…</string>
     <string name="copy_suffix"> (copy)</string>
-    <string name="sample_title">Welcome to CueFlow</string>
-    <string name="sample_content">Welcome to CueFlow.\n\nThis is your quiet, private teleprompter. Everything you write stays on this device — no account, no network, no distractions.\n\nTap play and the script scrolls at your pace. You can adjust speed and text size while you read. Tap the screen to bring the controls back.\n\nMirroring is built in for beam-splitter glass, and you can make it the default in Settings.\n\nWhen you are ready, delete this sample and write your own first line.\n\nGood luck. You have got this.</string>
-    <string name="cd_app_logo">CueFlow logo</string>
+    <string name="sample_title">Welcome to Weiprompter</string>
+    <string name="sample_content">Welcome to Weiprompter.\n\nThis is your quiet, private teleprompter. Everything you write stays on this device — no account, no network, no distractions.\n\nTap play and the script scrolls at your pace. You can adjust speed and text size while you read. Tap the screen to bring the controls back.\n\nMirroring is built in for beam-splitter glass, and you can make it the default in Settings.\n\nWhen you are ready, delete this sample and write your own first line.\n\nGood luck. You have got this.</string>
+    <string name="cd_app_logo">Weiprompter logo</string>
 </resources>
+

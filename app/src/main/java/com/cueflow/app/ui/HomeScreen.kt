@@ -1,4 +1,4 @@
-package com.cueflow.app.ui
+﻿package com.cueflow.app.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -253,7 +253,7 @@ fun HomeScreen(
                 title = {
                     Column {
                         Text(
-                            text = "CueFlow",
+                            text = "Weiprompter",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                         )
@@ -775,10 +775,11 @@ private val DOCUMENT_MIME_TYPES = arrayOf(
 
 private fun exportFileName(script: Script): String {
     val base = script.title
-        .ifBlank { "CueFlow" }
+        .ifBlank { "Weiprompter" }
         .replace(Regex("""[\\/:*?"<>|]"""), "_")
         .trim()
         .take(60)
-        .ifBlank { "CueFlow" }
+        .ifBlank { "Weiprompter" }
     return "$base.txt"
 }
+

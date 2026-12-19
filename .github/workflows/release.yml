@@ -1,4 +1,4 @@
-name: Release APK
+﻿name: Release APK
 
 on:
   push:
@@ -20,16 +20,17 @@ jobs:
         shell: bash
         run: |
           version="${GITHUB_REF_NAME#v}"
-          apk="releases/CueFlow-${version}.apk"
+          apk="releases/Weiprompter-${version}.apk"
           test -f "$apk"
           echo "path=$apk" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub Release with APK
         uses: softprops/action-gh-release@v2
         with:
-          name: CueFlow ${{ github.ref_name }}
+          name: Weiprompter ${{ github.ref_name }}
           body_path: releases/release-notes-${{ github.ref_name }}.md
           files: ${{ steps.apk.outputs.path }}
           fail_on_unmatched_files: true
           draft: false
           prerelease: false
+

@@ -1,8 +1,11 @@
-# CueFlow 提词器
+﻿# Weiprompter 提词器
 
 > 一台安静、私密、纯本地的 Android 提词器。Material 3 界面，低内存占用，适合日常拍摄、直播、演讲和网课。
 
-CueFlow 是一个完全离线的开源 Android 提词器。没有账号、没有广告、没有统计 SDK，也没有网络权限。脚本保存在应用私有目录，只有你能打开。相机和麦克风只在你主动开始录制时使用。
+Weiprompter 是一个完全离线的开源 Android 提词器。没有账号、没有广告、没有统计 SDK，也没有网络权限。脚本保存在应用私有目录，只有你能打开。相机和麦克风只在你主动开始录制时使用。
+
+- 仓库：https://github.com/weiwei227/Weipormpter
+- 应用包名保持 `com.cueflow.app`，以便覆盖安装并保留已有脚本和设置；只更改显示品牌。
 
 ## 功能
 
@@ -14,7 +17,7 @@ CueFlow 是一个完全离线的开源 Android 提词器。没有账号、没有
 - **导入文档**：支持 `.docx`、`.doc`、`.pdf`、`.txt`、`.md` / `.markdown`、`.html` / `.htm` / `.xhtml`、`.rtf`、`.odt`、`.epub`、`.csv`，在本地提取文字并生成新脚本。PDF 先读取文字层，只有无文字层的扫描件才走 OCR。
 - **离线 OCR（PP-OCRv6 small）**：支持 `.png`、`.jpg` / `.jpeg`、`.webp`、`.bmp` 图片；扫描版 PDF 没有文字层时自动逐页 OCR。检测 + 识别模型约 34 MB，纯本地 TensorFlow Lite CPU 推理，不上传图片、不联网。
 - **拍照识别**：首页【拍照识别】直接调用系统相机拍摄，照片输出到应用缓存后走同一套离线 OCR；系统相机通常带多帧合成/超分辨率，底图比预览截帧更清晰，并继续自动处理 EXIF 方向。
-- **录制文件**：Android 10+ 直接保存到相册 `Movies/CueFlow`（不申请存储权限）；Android 7–9 保存到应用文件并可一键分享到相册/网盘/剪辑软件。
+- **录制文件**：Android 10+ 直接保存到相册 `Movies/Weiprompter`（不申请存储权限）；Android 7–9 保存到应用文件并可一键分享到相册/网盘/剪辑软件。
 - **本地脚本库**：新建、编辑、搜索、复制、删除；输入后 800ms 自动保存，按返回键也会保存。
 - **可靠的数据层**：UTF-8 JSON + `AtomicFile` 原子写入；写入失败自动回退；损坏文件会保留为 `scripts-corrupt-*.json` 而不是被悄悄删除。
 - **迁移与备份**：单篇导出 `.txt`；全部脚本导出为 JSON；恢复时按 ID 和时间戳合并，不会用旧备份覆盖新编辑。
@@ -41,13 +44,13 @@ CueFlow 是一个完全离线的开源 Android 提词器。没有账号、没有
 
 构建好的安装包：
 
-- `releases/CueFlow-1.3.0.apk`（最新正式签名版，离线语音跟随 + 系统相机，arm64）
+- `releases/Weiprompter-1.3.0.apk`（最新正式签名版，离线语音跟随 + 系统相机，arm64）
 - 旧版本 `1.1.2-SP2`、`1.1.2`、`1.1.1`、`1.1.0`、`1.0.2`、`1.0.1`、`1.0.0` 保留在 GitHub Releases，可回退
 - `app/build/outputs/apk/debug/app-debug.apk`（调试签名，适合开发调试）
 - `app/build/outputs/apk/release/app-release.apk`（AGP 输出目录）
 
 ```bash
-adb install -r releases/CueFlow-1.3.0.apk
+adb install -r releases/Weiprompter-1.3.0.apk
 ```
 
 也可以把 APK 传到手机后直接点击安装。系统要求 Android 7.0（API 24）或更高。1.3.0 Release 只包含 `arm64-v8a`，以控制内置语音模型的体积。
@@ -61,8 +64,8 @@ adb install -r releases/CueFlow-1.3.0.apk
 - Gradle 8.9（仓库自带 Wrapper）
 
 ```bash
-git clone <your-fork-url> CueFlow
-cd CueFlow
+git clone <your-fork-url> Weipormpter
+cd Weipormpter
 ./gradlew :app:assembleDebug
 ```
 
@@ -107,7 +110,7 @@ keyPassword=***
 
 - 脚本位置：`/data/data/com.cueflow.app/files/scripts.json`（Debug 包为 `com.cueflow.app.debug`）。
 - 设置位置：应用私有的 `SharedPreferences`。
-- 录制视频：Android 10+ 写入系统相册的 `Movies/CueFlow`；旧版 Android 写入应用外部文件目录，并通过系统分享导出。
+- 录制视频：Android 10+ 写入系统相册的 `Movies/Weiprompter`；旧版 Android 写入应用外部文件目录，并通过系统分享导出。
 - 备份是明文的 JSON / TXT 文件，由你选择保存位置；请自行注意敏感内容。
 - 应用不申请网络权限，因此不存在“偷偷上传”的可能。
 - 相机/麦克风权限只在点击录制按钮时请求；录制文件不会离开设备，除非你自己点击分享。
@@ -162,7 +165,7 @@ app/src/main/java/com/cueflow/app/
 - Debug / Release APK 安装与启动；R8 正式包序列化读写正常。
 - 新建 → 自动保存 → 返回首页 → 全屏提词；倒计时、自动滚动、控制栏自动隐藏。
 - 中文 / 英文界面、深色模式、状态栏图标适配。
-- Android 11 模拟器实拍：相机预览、录制 720p MP4、停止并保存到 `Movies/CueFlow` 全流程通过；【逐句跟】入口、下一句切换和退出已验证。
+- Android 11 模拟器实拍：相机预览、录制 720p MP4、停止并保存到 `Movies/Weiprompter` 全流程通过；【逐句跟】入口、下一句切换和退出已验证。
 - Android 11 模拟器系统相机：调用 `IMAGE_CAPTURE`、拍照完成返回、FileProvider 临时文件写入、OCR 生成脚本全流程通过。
 - Android 11 模拟器：从系统文件选择器导入 `.docx`，生成新脚本并通过设备端测试。
 - Release PSS 约 36 MB；Manifest 无 `INTERNET` 权限；APK 签名校验通过。
@@ -191,7 +194,7 @@ Apache License 2.0，见 [LICENSE](LICENSE)。第三方依赖许可见 [THIRD_PA
 
 ## English
 
-CueFlow is a local-first, open-source Android teleprompter built with Kotlin and Jetpack Compose Material 3.
+Weiprompter is a local-first, open-source Android teleprompter built with Kotlin and Jetpack Compose Material 3.
 
 - Smooth frame-based auto-scroll, adjustable speed and text size, countdown, horizontal/vertical mirror, reading guide, immersive mode and keep-screen-on.
 - Local script library with autosave, search, duplicate, delete, TXT export and JSON backup/restore.
@@ -202,3 +205,6 @@ CueFlow is a local-first, open-source Android teleprompter built with Kotlin and
 - Build: `./gradlew :app:assembleDebug`; tests: `./gradlew :app:testDebugUnitTest`.
 
 Licensed under Apache-2.0.
+
+
+

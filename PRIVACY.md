@@ -1,6 +1,6 @@
-# 隐私说明 / Privacy Policy
+﻿# 隐私说明 / Privacy Policy
 
-CueFlow 的设计目标是“数据不离开设备”。
+Weiprompter 的设计目标是“数据不离开设备”。
 
 ## 收集哪些数据？
 
@@ -18,7 +18,7 @@ CueFlow 的设计目标是“数据不离开设备”。
 
 - 脚本：应用私有目录中的 `files/scripts.json`。
 - 设置：应用私有的 `SharedPreferences`。
-- 录制视频：Android 10+ 保存到系统相册的 `Movies/CueFlow`；Android 7–9 保存到应用外部文件目录，并可通过系统分享导出。
+- 录制视频：Android 10+ 保存到系统相册的 `Movies/Weiprompter`；Android 7–9 保存到应用外部文件目录，并可通过系统分享导出。
 - 应用关闭系统云备份和设备迁移备份；需要迁移时请使用内置的“备份全部脚本 / 从备份恢复”。
 
 卸载应用会删除应用私有目录中的脚本。请先导出备份。
@@ -43,4 +43,5 @@ CueFlow 的设计目标是“数据不离开设备”。
 
 ---
 
-CueFlow collects no data and requests no network permission. Scripts and settings live only in the app's private storage. Exported backups are plain text and are controlled entirely by the user.
+Weiprompter collects no data and requests no network permission. Scripts and settings live only in the app's private storage. Exported backups are plain text and are controlled entirely by the user.
+

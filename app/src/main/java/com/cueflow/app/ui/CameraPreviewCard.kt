@@ -1,4 +1,4 @@
-package com.cueflow.app.ui
+﻿package com.cueflow.app.ui
 
 import android.Manifest
 import android.content.ContentValues
@@ -170,12 +170,12 @@ fun CameraPreviewCard(
         if (isRecording || recording != null) return
         val capture = videoCapture ?: return
         cameraError = null
-        val name = "CueFlow_${SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())}.mp4"
+        val name = "Weiprompter_${SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())}.mp4"
         val outputOptions: OutputOptions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val values = ContentValues().apply {
                 put(MediaStore.Video.Media.DISPLAY_NAME, name)
                 put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-                put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/CueFlow")
+                put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/Weiprompter")
             }
             MediaStoreOutputOptions.Builder(
                 context.contentResolver,
@@ -184,7 +184,7 @@ fun CameraPreviewCard(
         } else {
             val directory = File(
                 context.getExternalFilesDir(Environment.DIRECTORY_MOVIES),
-                "CueFlow",
+                "Weiprompter",
             ).apply { mkdirs() }
             FileOutputOptions.Builder(File(directory, name)).build()
         }
@@ -426,3 +426,4 @@ private fun formatElapsed(elapsedMs: Long): String {
     val totalSeconds = elapsedMs / 1_000L
     return String.format(Locale.US, "%02d:%02d", totalSeconds / 60L, totalSeconds % 60L)
 }
+
